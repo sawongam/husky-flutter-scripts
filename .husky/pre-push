@@ -1,14 +1,28 @@
 #!/usr/bin/env sh
+HUSKY_SH="$(dirname -- "$0")/_/husky.sh"
+[ -f "$HUSKY_SH" ] && . "$HUSKY_SH"
 
-. "$(dirname -- "$0")/_/husky.sh"
+echo "Checking formatting..."
+if ! dart format --output=none --set-exit-if-changed .; then
+    echo "Error: Some files are not formatted. Run 'dart format .' and commit the changes."
+    exit 1
+fi
 
-dart format .
-dart fix --apply
+echo "Running analyzer..."
+if ! dart analyze --fatal-infos; then
+    echo "Error: Analyzer found issues. Fix them (try 'dart fix --apply') and commit."
+    exit 1
+fi
 
-# git add -u
-
-# if ! git diff-index --quiet HEAD --; then
-#   git commit -m "fix(husky): run dart format and fix"
-# fi
+# Skip with: SKIP_TESTS=1 git push
+if [ "${SKIP_TESTS:-0}" = "1" ]; then
+    echo "Skipping tests (SKIP_TESTS=1)."
+elif [ -d test ]; then
+    echo "Running tests..."
+    if ! flutter test; then
+        echo "Error: Tests failed. Fix them before pushing."
+        exit 1
+    fi
+fi
 
 exit 0

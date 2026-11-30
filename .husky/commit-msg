@@ -1,5 +1,6 @@
-#!/bin/sh
-. "$(dirname -- "$0")/_/husky.sh"
+#!/usr/bin/env sh
+HUSKY_SH="$(dirname -- "$0")/_/husky.sh"
+[ -f "$HUSKY_SH" ] && . "$HUSKY_SH"
 
 COMMIT_MSG_FILE=$1
 COMMIT_MSG=$(head -n 1 "$COMMIT_MSG_FILE")
@@ -9,13 +10,13 @@ if echo "$COMMIT_MSG" | grep -qE '^(Merge|Revert) '; then
     exit 0
 fi
 
-TYPES='feat|fix|docs|style|refactor|perf|chore|ci'
+TYPES='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
 
 if ! echo "$COMMIT_MSG" | grep -qE "^($TYPES)(\([a-zA-Z0-9_-]+\))?!?: .+"; then
     echo "Error: Commit message does not follow the standard convention."
     echo ""
     echo "  Format:  <type>(<scope>)?: <message>"
-    echo "  Types:   feat, fix, docs, style, refactor, perf, chore, ci"
+    echo "  Types:   feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert"
     echo "  Example: feat(auth): add google sign in"
     echo "           fix!: drop support for old api"
     echo ""
