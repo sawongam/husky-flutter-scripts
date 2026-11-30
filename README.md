@@ -16,8 +16,6 @@ The installer:
 2. Runs `dart run husky install` to enable the hooks
 3. Downloads the hooks into `.husky/` (any existing hooks are backed up as `*.bak`)
 
-To install from a specific branch or tag, add `HFS_REF=<ref>` after the pipe: `... | HFS_REF=v1.0.0 sh`.
-
 ## Hooks
 
 | Hook | What it does |
