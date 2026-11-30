@@ -26,9 +26,9 @@ To use these scripts with your Flutter project, you need to install the `husky` 
 Copy the `commit-msg`, `pre-commit`, and `pre-push` files from this repository to the `.husky` directory in your project:
 
 ```sh
-cp /path/to/husky-flutter-scripts/commit-msg .husky/
-cp /path/to/husky-flutter-scripts/pre-commit .husky/
-cp /path/to/husky-flutter-scripts/pre-push .husky/
+cp /path/to/husky-flutter-scripts/.husky/commit-msg .husky/
+cp /path/to/husky-flutter-scripts/.husky/pre-commit .husky/
+cp /path/to/husky-flutter-scripts/.husky/pre-push .husky/
 ```
 
 ### More Information

@@ -2,10 +2,24 @@
 . "$(dirname -- "$0")/_/husky.sh"
 
 COMMIT_MSG_FILE=$1
-COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+COMMIT_MSG=$(head -n 1 "$COMMIT_MSG_FILE")
 
-if ! echo "$COMMIT_MSG" | grep -qE '^(feat|fix|chore|refactor|wip|sync|update|ci)(\([a-zA-Z0-9_-]+\))?: .+'; then
+# Allow git-generated merge and revert messages
+if echo "$COMMIT_MSG" | grep -qE '^(Merge|Revert) '; then
+    exit 0
+fi
+
+TYPES='feat|fix|docs|style|refactor|perf|chore|ci'
+
+if ! echo "$COMMIT_MSG" | grep -qE "^($TYPES)(\([a-zA-Z0-9_-]+\))?!?: .+"; then
     echo "Error: Commit message does not follow the standard convention."
+    echo ""
+    echo "  Format:  <type>(<scope>)?: <message>"
+    echo "  Types:   feat, fix, docs, style, refactor, perf, chore, ci"
+    echo "  Example: feat(auth): add google sign in"
+    echo "           fix!: drop support for old api"
+    echo ""
+    echo "  Got:     $COMMIT_MSG"
     exit 1
 fi
 
