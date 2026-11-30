@@ -2,8 +2,8 @@
 HUSKY_SH="$(dirname -- "$0")/_/husky.sh"
 [ -f "$HUSKY_SH" ] && . "$HUSKY_SH"
 
-# 1. Block direct commits to protected branches.
-#    Override with: PROTECTED_BRANCHES="main staging" git commit ...
+# Block direct commits to protected branches.
+# Override with: PROTECTED_BRANCHES="main staging" git commit ...
 PROTECTED_BRANCHES=${PROTECTED_BRANCHES:-"main master dev prod"}
 BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
 
@@ -14,16 +14,5 @@ for branch in $PROTECTED_BRANCHES; do
         exit 1
     fi
 done
-
-# 2. Format staged Dart files and re-stage them.
-#    Note: a partially staged file gets fully staged after formatting.
-staged_dart_files() {
-    git diff --cached --name-only -z --diff-filter=ACMR -- '*.dart'
-}
-
-if [ -n "$(staged_dart_files | tr -d '\0')" ]; then
-    staged_dart_files | xargs -0 dart format || exit 1
-    staged_dart_files | xargs -0 git add || exit 1
-fi
 
 exit 0

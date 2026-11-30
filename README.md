@@ -23,7 +23,7 @@ To install from a specific branch or tag, add `HFS_REF=<ref>` after the pipe: `.
 | Hook | What it does |
 | --- | --- |
 | `commit-msg` | Checks commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `<type>(<scope>)?: <message>`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. Merge and revert messages are allowed. |
-| `pre-commit` | Blocks direct commits to `main`, `master`, `dev` and `prod`, then runs `dart format` on staged `.dart` files and re-stages them. |
+| `pre-commit` | Blocks direct commits to `main`, `master`, `dev` and `prod`. |
 | `pre-push` | Blocks the push if code isn't formatted, `dart analyze --fatal-infos` finds any issue, or `flutter test` fails (tests run only if a `test/` folder exists). |
 
 ### Options
@@ -34,8 +34,6 @@ To install from a specific branch or tag, add `HFS_REF=<ref>` after the pipe: `.
 | `SKIP_TESTS` | `SKIP_TESTS=1 git push` | Skips `flutter test` in `pre-push` |
 
 To skip all hooks in an emergency, use `git commit --no-verify` or `git push --no-verify`.
-
-> **Note:** `pre-commit` re-stages the whole file after formatting, so if a file was only partially staged, the rest of its changes get staged too.
 
 ## Manual install
 
